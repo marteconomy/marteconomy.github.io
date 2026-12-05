@@ -584,7 +584,7 @@
     BASICA:['Calculadora Básica 1 progresión',49000], DIARIA:['Calculadora Master Diaria',99000],
     INVERSION:['Calculadora Master Inversión Moderada',99000], FAVORITOS:['Calculadora Master Favoritos',99000],
     TORNEOS:['Calculadora Master Torneos Cortos',99000], NBA:['Calculadora Master Diaria NBA',99000],
-    PAQUETE5:['Paquete de las 5 calculadoras de fútbol',249000]
+    PAQUETE5:['Paquete de las 5 calculadoras de fútbol',249000], PRUEBA:['PRUEBA del sistema (Calculadora Básica)',2000]
   };
   var actual = null, modal = document.getElementById('mcModal');
   function pesos(v){ return '$' + v.toLocaleString('es-CO') + ' COP'; }
@@ -628,6 +628,7 @@
       .then(function(r){ m.textContent = r.ok ? '¡Listo! Ya quedaste inscrito. Revisa tu correo pronto.' : (r.error || 'No se pudo guardar.'); if (r.ok) f.reset(); })
       .catch(function(){ m.textContent = 'No se pudo conectar. Intenta otra vez.'; });
   });
+  if (new URLSearchParams(location.search).get('prueba') === '1') setTimeout(function(){ mcComprar('PRUEBA'); }, 400);
   var pago = new URLSearchParams(location.search).get('pago');
   if (pago) {
     var t = {ok:['#1f9d55','✅ ¡Pago aprobado! En pocos minutos te llega tu calculadora al correo (revisa también Spam o Promociones).'],
