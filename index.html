@@ -369,7 +369,7 @@
         <div class="ev-otro"><label>Otro monto (COP): <input type="number" min="1000" step="1000" inputmode="numeric" placeholder="Ej. 40000"></label> <output></output></div>
       </div>
       </div>
-      <p class="ev-pie">Dólar: $3.517 (TRM oficial 2026-12-04). Actualizado 04/12/2026 07:10 pm hora Colombia.
+      <p class="ev-pie">Dólar: $3.517 (TRM oficial 2026-12-04). Actualizado 04/12/2026 07:41 pm hora Colombia.
       El monto sale del método MARTECONOMY: recupera lo perdido en el ciclo y busca tu ganancia; si no vienes siguiendo el ciclo desde el intento 1, no aplica igual.
       El partido y el mercado se publican en <a href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">Telegram Premium</a>.
       Esto no es una promesa de ganancia ni asesoría financiera. Solo mayores de 18 · Juego responsable.</p>
@@ -413,15 +413,15 @@
         <h3>Calculadoras MARTECONOMY</h3>
         <p>Las mismas hojas de Excel que uso a diario para controlar capital, progresiones y resultados por liga.</p>
         <ul class="price-table">
-          <li><span class="pname">Básica 1 progresión</span><span class="pprice">$49.000 · US$12</span></li>
-          <li><span class="pname">Master Diaria</span><span class="pprice">$99.000 · US$25</span></li>
-          <li><span class="pname">Master Inversión Moderada</span><span class="pprice">$99.000 · US$25</span></li>
-          <li><span class="pname">Master Favoritos</span><span class="pprice">$99.000 · US$25</span></li>
-          <li><span class="pname">Master Torneos Cortos</span><span class="pprice">$99.000 · US$25</span></li>
-          <li><span class="pname">Master Diaria NBA 🏀</span><span class="pprice">$99.000 · US$25</span></li>
-          <li><span class="pname">Paquete de las 5 de fútbol</span><span class="pprice">$249.000 · US$62</span></li>
+          <li><span class="pname">Básica 1 progresión</span><span class="pprice">$49.000 · US$12 <button type="button" class="mc-buy" data-comprar="BASICA">Comprar</button></span></li>
+          <li><span class="pname">Master Diaria</span><span class="pprice">$99.000 · US$25 <button type="button" class="mc-buy" data-comprar="DIARIA">Comprar</button></span></li>
+          <li><span class="pname">Master Inversión Moderada</span><span class="pprice">$99.000 · US$25 <button type="button" class="mc-buy" data-comprar="INVERSION">Comprar</button></span></li>
+          <li><span class="pname">Master Favoritos</span><span class="pprice">$99.000 · US$25 <button type="button" class="mc-buy" data-comprar="FAVORITOS">Comprar</button></span></li>
+          <li><span class="pname">Master Torneos Cortos</span><span class="pprice">$99.000 · US$25 <button type="button" class="mc-buy" data-comprar="TORNEOS">Comprar</button></span></li>
+          <li><span class="pname">Master Diaria NBA 🏀</span><span class="pprice">$99.000 · US$25 <button type="button" class="mc-buy" data-comprar="NBA">Comprar</button></span></li>
+          <li><span class="pname">Paquete de las 5 de fútbol</span><span class="pprice">$249.000 · US$62 <button type="button" class="mc-buy" data-comprar="PAQUETE5">Comprar</button></span></li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/573236194164?text=Hola%20Martin%2C%20vengo%20de%20la%20p%C3%A1gina%20MARTECONOMY%20y%20quiero%20comprar%20una%20calculadora." target="_blank" rel="noopener">Comprar calculadoras</a>
+        <a class="btn btn-primary" href="https://wa.me/573236194164?text=Hola%20Martin%2C%20vengo%20de%20la%20p%C3%A1gina%20MARTECONOMY%20y%20quiero%20comprar%20una%20calculadora." target="_blank" rel="noopener">¿Dudas? Escríbeme por WhatsApp</a>
       </div>
       <div class="product">
         <span class="tag">Preventa</span>
@@ -504,6 +504,18 @@
 
 </main>
 
+<section class="mc-news" id="correos">
+  <h2>Recibe gratis mis tablas y avisos</h2>
+  <p>Te mando por correo la tabla de capital, consejos de gestión de riesgo y avisos de descuentos. Sin spam: te puedes salir cuando quieras.</p>
+  <form id="mcNews">
+    <input type="text" name="n" placeholder="Tu nombre" maxlength="80">
+    <input type="email" name="c" placeholder="Tu correo" required maxlength="120">
+    <button type="submit">Quiero recibirlo</button>
+    <label class="mc-check"><input type="checkbox" name="mk" value="1" required> Autorizo a MARTECONOMY a guardar mi nombre y correo para enviarme información y promociones, según la <a href="politica-datos.html" target="_blank">Política de tratamiento de datos</a> (Ley 1581 de 2012).</label>
+    <div class="mc-err" id="mcNewsMsg" style="flex-basis:100%;color:#9fe0b5"></div>
+  </form>
+</section>
+<!-- CORREOS FIN -->
 <footer>
   <div class="wrap">
     <div class="foot-row">
@@ -512,9 +524,121 @@
     </div>
     <div class="disclaimer">
       Este espacio ofrece educación financiera y gestión de riesgo aplicada al mundo de las apuestas. No se garantizan ganancias, y los resultados pasados no garantizan resultados futuros. Cada persona es responsable de sus propias decisiones de capital. Solo para mayores de 18 años. Si sientes que el juego te está afectando, detente y busca ayuda.
+      <br><a href="politica-datos.html" style="color:inherit;text-decoration:underline">Política de tratamiento de datos (Ley 1581)</a>
     </div>
   </div>
 </footer>
+
+<!-- TIENDA INICIO -->
+<style>
+.mc-buy{margin-left:10px;background:#1f9d55;color:#fff;border:0;border-radius:6px;padding:7px 14px;font:700 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}
+.mc-buy:hover{background:#178a49}
+.mc-modal{position:fixed;inset:0;background:rgba(10,18,30,.72);display:none;align-items:center;justify-content:center;z-index:10000;padding:16px}
+.mc-modal.on{display:flex}
+.mc-box{background:#fff;color:#1b2533;max-width:440px;width:100%;border-radius:14px;padding:24px 22px;font:15px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
+.mc-box h3{margin:0 0 4px;font-size:21px}
+.mc-box .mc-precio{color:#1f9d55;font-weight:800;font-size:20px;margin-bottom:12px}
+.mc-box label{display:block;font-weight:600;margin:10px 0 4px}
+.mc-box input[type=text],.mc-box input[type=email]{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9ced6;border-radius:8px;font-size:16px}
+.mc-check{display:flex;gap:8px;align-items:flex-start;font-weight:400 !important;font-size:13.5px;margin:10px 0 0 !important}
+.mc-check input{margin-top:3px;flex:none;width:18px;height:18px}
+.mc-go{width:100%;margin-top:16px;background:#009ee3;color:#fff;border:0;border-radius:9px;padding:14px;font:800 17px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
+.mc-go[disabled]{opacity:.6;cursor:wait}
+.mc-x{float:right;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#777}
+.mc-err{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
+.mc-nota{font-size:12px;color:#667;margin-top:10px}
+.mc-aviso{position:fixed;top:0;left:0;right:0;z-index:10001;padding:16px 20px;text-align:center;font:700 16px/1.4 system-ui,-apple-system,sans-serif;color:#fff}
+.mc-news{background:#0f1c2e;color:#fff;padding:46px 20px;text-align:center}
+.mc-news h2{margin:0 0 8px;font-size:26px}
+.mc-news p{margin:0 auto 16px;max-width:560px;color:#cfd6e0}
+.mc-news form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px;margin:0 auto}
+.mc-news input[type=text],.mc-news input[type=email]{flex:1 1 200px;padding:12px;border-radius:8px;border:0;font-size:16px}
+.mc-news button{background:#d4a24c;color:#0f1c2e;border:0;border-radius:8px;padding:12px 22px;font-weight:800;font-size:16px;cursor:pointer}
+.mc-news .mc-check{justify-content:center;color:#cfd6e0;flex-basis:100%;text-align:left;max-width:560px;margin:8px auto 0 !important}
+.mc-news a{color:#d4a24c}
+</style>
+
+
+
+<div class="mc-modal" id="mcModal" role="dialog" aria-modal="true" aria-labelledby="mcTitulo">
+  <form class="mc-box" id="mcForm">
+    <button type="button" class="mc-x" aria-label="Cerrar" onclick="mcCerrar()">×</button>
+    <h3 id="mcTitulo">Comprar</h3>
+    <div class="mc-precio" id="mcPrecio"></div>
+    <label for="mcN">Tu nombre (va dentro de tu calculadora)</label>
+    <input type="text" id="mcN" name="n" required maxlength="80" autocomplete="name">
+    <label for="mcC">Tu correo (ahí te llega la calculadora)</label>
+    <input type="email" id="mcC" name="c" required maxlength="120" autocomplete="email">
+    <label class="mc-check"><input type="checkbox" name="edad" value="1" required> Soy mayor de 18 años y entiendo que es una herramienta educativa de gestión de riesgo que <b>no garantiza ganancias</b>.</label>
+    <label class="mc-check"><input type="checkbox" name="mk" value="1"> Quiero recibir por correo consejos y promociones de MARTECONOMY. Autorizo el uso de mis datos según la <a href="politica-datos.html" target="_blank">Política de datos</a> (Ley 1581 de 2012).</label>
+    <button type="submit" class="mc-go" id="mcGo">Ir a pagar con Mercado Pago</button>
+    <div class="mc-err" id="mcErr"></div>
+    <div class="mc-nota">Pagas seguro en Mercado Pago: tarjeta débito o crédito, PSE (incluye Nequi y Bancolombia) o Efecty. Apenas se apruebe el pago te llega la calculadora a tu correo, con tu nombre, en pocos minutos. Revisa también Spam o Promociones.</div>
+  </form>
+</div>
+
+<script>
+(function(){
+  var ROBOT = 'https://script.google.com/macros/s/AKfycbwpwhtu2cvkwy5sooLVUfxYOgzf0LNDm6x9NVu2g3g-3IsAf3CZYZTtDdhx-OiOpYPXMQ/exec';
+  var P = {
+    BASICA:['Calculadora Básica 1 progresión',49000], DIARIA:['Calculadora Master Diaria',99000],
+    INVERSION:['Calculadora Master Inversión Moderada',99000], FAVORITOS:['Calculadora Master Favoritos',99000],
+    TORNEOS:['Calculadora Master Torneos Cortos',99000], NBA:['Calculadora Master Diaria NBA',99000],
+    PAQUETE5:['Paquete de las 5 calculadoras de fútbol',249000]
+  };
+  var actual = null, modal = document.getElementById('mcModal');
+  function pesos(v){ return '$' + v.toLocaleString('es-CO') + ' COP'; }
+  window.mcComprar = function(cod){
+    actual = cod;
+    document.getElementById('mcTitulo').textContent = P[cod][0];
+    document.getElementById('mcPrecio').textContent = pesos(P[cod][1]);
+    document.getElementById('mcErr').textContent = '';
+    modal.classList.add('on');
+    setTimeout(function(){ document.getElementById('mcN').focus(); }, 50);
+  };
+  window.mcCerrar = function(){ modal.classList.remove('on'); };
+  modal.addEventListener('click', function(e){ if (e.target === modal) mcCerrar(); });
+  document.querySelectorAll('[data-comprar]').forEach(function(b){
+    b.addEventListener('click', function(){ mcComprar(b.getAttribute('data-comprar')); });
+  });
+  function llamar(params){
+    return fetch(ROBOT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(params)})
+      .then(function(r){ return r.json(); });
+  }
+  document.getElementById('mcForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, go = document.getElementById('mcGo'), err = document.getElementById('mcErr');
+    go.disabled = true; go.textContent = 'Preparando tu pago…'; err.textContent = '';
+    llamar({accion:'pagar', p:actual, n:f.n.value, c:f.c.value, edad:f.edad.checked?'1':'0', mk:f.mk.checked?'1':'0'})
+      .then(function(r){
+        if (r.ok && r.url) { window.location.href = r.url; return; }
+        err.textContent = r.error || 'No se pudo crear el pago. Escríbenos por WhatsApp.';
+        go.disabled = false; go.textContent = 'Ir a pagar con Mercado Pago';
+      })
+      .catch(function(){
+        err.textContent = 'No se pudo conectar. Intenta otra vez o escríbenos por WhatsApp.';
+        go.disabled = false; go.textContent = 'Ir a pagar con Mercado Pago';
+      });
+  });
+  document.getElementById('mcNews').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, m = document.getElementById('mcNewsMsg');
+    m.textContent = 'Guardando…';
+    llamar({accion:'suscribir', n:f.n.value, c:f.c.value, mk:f.mk.checked?'1':'0'})
+      .then(function(r){ m.textContent = r.ok ? '¡Listo! Ya quedaste inscrito. Revisa tu correo pronto.' : (r.error || 'No se pudo guardar.'); if (r.ok) f.reset(); })
+      .catch(function(){ m.textContent = 'No se pudo conectar. Intenta otra vez.'; });
+  });
+  var pago = new URLSearchParams(location.search).get('pago');
+  if (pago) {
+    var t = {ok:['#1f9d55','✅ ¡Pago aprobado! En pocos minutos te llega tu calculadora al correo (revisa también Spam o Promociones).'],
+             pendiente:['#d4a24c','⏳ Tu pago está pendiente. Apenas Mercado Pago lo apruebe, te llega la calculadora al correo.'],
+             error:['#c0392b','❌ El pago no se completó. Puedes intentarlo otra vez o escribirnos por WhatsApp.']}[pago];
+    if (t) { var d = document.createElement('div'); d.className = 'mc-aviso'; d.style.background = t[0]; d.textContent = t[1];
+      d.onclick = function(){ d.remove(); }; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 15000); }
+  }
+})();
+</script>
+<!-- TIENDA FIN -->
 
 <!-- WHATSAPP INICIO -->
 <style>
