@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARTECONOMY — De gasto a inversión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101d2b;
+    --ink-soft:#3a4a5c;
+    --paper:#f5f1e6;
+    --paper-line:#cbc0a0;
+    --gold:#b8863b;
+    --gold-soft:#ddc38a;
+    --forest:#33503e;
+    --text:#1c1b17;
+    --text-on-ink:#eee7d6;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Instrument Serif', serif;
+    font-weight:400;
+    line-height:1.08;
+    letter-spacing:0.2px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,29,43,0.96);
+    border-bottom:1px solid rgba(184,134,59,0.35);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:var(--max); margin:0 auto;
+  }
+  .brand{
+    color:var(--text-on-ink); font-family:'Instrument Serif',serif;
+    font-size:22px; letter-spacing:0.4px; text-decoration:none;
+  }
+  .brand em{color:var(--gold-soft); font-style:normal;}
+  nav ul{list-style:none; display:flex; gap:28px; margin:0; padding:0;}
+  nav a{
+    color:var(--text-on-ink); text-decoration:none; font-size:14.5px;
+    opacity:0.85; border-bottom:1px solid transparent; padding-bottom:3px;
+  }
+  nav a:hover{opacity:1; border-color:var(--gold);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text-on-ink); font-size:26px; cursor:pointer;}
+  @media (max-width:760px){
+    nav ul{
+      position:absolute; top:64px; left:0; right:0;
+      flex-direction:column; background:var(--ink);
+      padding:20px 28px; gap:16px;
+      display:none; border-bottom:1px solid rgba(184,134,59,0.35);
+    }
+    nav ul.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink); color:var(--text-on-ink);
+    padding:88px 0 96px; position:relative; overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .eyebrow-line{
+    display:flex; align-items:center; gap:12px; margin-bottom:26px;
+    color:var(--gold-soft); font-size:14px;
+  }
+  .eyebrow-line .rule{flex:0 0 40px; height:1px; background:var(--gold-soft); opacity:0.6;}
+  .hero h1{
+    font-size:clamp(42px,7vw,74px);
+    max-width:820px; margin:0 0 26px;
+    color:var(--text-on-ink);
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.lead{
+    max-width:520px; font-size:18px; color:#c9c2ac; margin:0 0 40px;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 26px; font-size:15px; font-weight:600;
+    text-decoration:none; border-radius:2px; transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--gold); color:#181008;}
+  .btn-primary:hover{background:var(--gold-soft);}
+  .btn-outline{border:1px solid rgba(238,231,214,0.4); color:var(--text-on-ink);}
+  .btn-outline:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+
+  .spark{position:absolute; right:-40px; bottom:-10px; width:56%; max-width:640px; opacity:0.9;}
+  @media (max-width:760px){.spark{display:none;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex; gap:18px; margin-bottom:48px; align-items:baseline;
+    border-bottom:1px solid var(--paper-line); padding-bottom:22px;
+  }
+  .section-num{
+    font-family:'Instrument Serif',serif; font-size:15px; color:var(--gold);
+    flex:0 0 auto; padding-top:4px;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,42px); margin:0;}
+
+  /* ---------- MISIÓN ---------- */
+  .mision blockquote{
+    font-family:'Instrument Serif',serif; font-style:italic;
+    font-size:clamp(24px,3.2vw,34px); line-height:1.4; margin:0 0 30px;
+    max-width:760px; color:var(--ink);
+  }
+  .mision p{max-width:640px; color:var(--ink-soft); font-size:16.5px;}
+
+  /* ---------- PROCESO (escalera) ---------- */
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--paper-line);
+  }
+  .step{
+    padding:28px 22px 28px 0; border-bottom:1px solid var(--paper-line);
+    border-right:1px solid var(--paper-line);
+  }
+  .step:last-child{border-right:none;}
+  .step .n{font-family:'Instrument Serif',serif; font-size:38px; color:var(--gold); display:block; margin-bottom:10px;}
+  .step h3{font-family:'Inter'; font-size:16.5px; font-weight:700; margin:0 0 8px;}
+  .step p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr 1fr;}
+    .step{border-right:1px solid var(--paper-line);}
+    .step:nth-child(2n){border-right:none;}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none !important;}
+  }
+
+  /* ---------- PRODUCTOS ---------- */
+  .products{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--paper-line);}
+  .product{background:var(--paper); padding:40px 30px; display:flex; flex-direction:column;}
+  .product .btn{margin-top:auto; text-align:center;}
+  .product.featured{background:var(--ink); color:var(--text-on-ink);}
+  .product.featured .tag{color:var(--gold-soft);}
+  .product.featured p, .product.featured .price-note{color:#c9c2ac;}
+  .product.featured li{color:var(--text-on-ink); border-color:rgba(238,231,214,0.18);}
+  .big-price{font-family:'Instrument Serif',serif; font-size:40px; color:var(--gold); margin:0 0 4px; line-height:1;}
+  .big-price small{font-family:'Inter',sans-serif; font-size:14px; color:#c9c2ac;}
+  .pay-strip{max-width:var(--max); margin:28px auto 0; padding:0 28px; font-size:14px; color:var(--ink-soft);}
+  .pay-strip strong{color:var(--text);}
+  @media (max-width:980px){.products{grid-template-columns:1fr 1fr;} .product.featured{grid-column:1 / -1;}}
+  .product .tag{
+    font-size:13px; color:var(--forest); font-weight:600; margin-bottom:14px; display:block;
+  }
+  .product h3{font-size:clamp(26px,3vw,32px); margin:0 0 16px;}
+  .product p{color:var(--ink-soft); margin:0 0 26px; max-width:420px;}
+  .product ul{margin:0 0 30px; padding:0; list-style:none;}
+  .product li{
+    padding:10px 0; border-top:1px solid var(--paper-line); font-size:14.5px; color:var(--text);
+  }
+  .product li:first-child{border-top:none;}
+  .price-table li{display:flex; justify-content:space-between; align-items:baseline;}
+  .price-table .pname{font-weight:600;}
+  .price-table .pprice{color:var(--ink-soft); font-size:14px; font-variant-numeric:tabular-nums;}
+  .price-note{font-size:13.5px; color:var(--ink-soft); margin-bottom:18px;}
+  @media (max-width:760px){.products{grid-template-columns:1fr;}}
+
+  /* ---------- CARÁCTER / EMPATÍA ---------- */
+  .character{background:var(--ink); color:var(--text-on-ink);}
+  .character .section-head{border-color:rgba(238,231,214,0.2);}
+  .character .section-num{color:var(--gold-soft);}
+  .character-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start;}
+  .character p{color:#c9c2ac; font-size:16.5px; max-width:480px;}
+  .traits{margin:0; padding:0; list-style:none;}
+  .traits li{
+    padding:16px 0; border-top:1px solid rgba(238,231,214,0.18);
+    display:flex; justify-content:space-between; gap:20px; font-size:15.5px;
+  }
+  .traits li:first-child{border-top:none;}
+  .traits span.k{color:var(--gold-soft); font-family:'Instrument Serif',serif; font-size:19px;}
+  @media (max-width:760px){.character-grid{grid-template-columns:1fr; gap:30px;}}
+
+  /* ---------- REDES ---------- */
+  .social-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--paper-line); border-left:1px solid var(--paper-line);
+  }
+  .social-item{
+    border-right:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);
+    padding:26px 24px; text-decoration:none; color:var(--text);
+    display:flex; flex-direction:column; gap:6px; transition:background .15s ease;
+  }
+  .social-item:hover{background:rgba(184,134,59,0.08);}
+  .social-item .plat{font-weight:700; font-size:15px;}
+  .social-item .handle{font-size:13.5px; color:var(--ink-soft);}
+  @media (max-width:760px){.social-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.social-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:#8f9aa6; padding:48px 0 36px; font-size:13.5px;}
+  footer .wrap{display:flex; flex-direction:column; gap:18px;}
+  .disclaimer{
+    border-top:1px solid rgba(238,231,214,0.15); padding-top:22px;
+    color:#7c8794; max-width:760px; line-height:1.7;
+  }
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:#6f7a87;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navrow">
+    <a href="#top" class="brand">MARTE<em>CONOMY</em></a>
+    <button class="nav-toggle" aria-label="Abrir menú" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="navlinks">
+        <li><a href="#mision">Misión</a></li>
+        <li><a href="#proceso">Cómo funciona</a></li>
+        <li><a href="#en-vivo">En vivo</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#redes">Redes</a></li>
+        <li><a href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">Telegram gratis</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow-line"><span class="rule"></span> Educación financiera aplicada al riesgo</div>
+      <h1>De gasto a <span class="accent">inversión.</span></h1>
+      <p class="lead">Un proceso de gestión de riesgo construido durante tres años, con calculadoras propias y un método que enseña paciencia y disciplina — no promesas de ganancias garantizadas.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">Entrar al Telegram gratis</a>
+        <a class="btn btn-outline" href="#productos">Ver calculadoras y curso</a>
+      </div>
+    </div>
+    <svg class="spark" viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polyline points="10,220 90,205 160,210 230,150 300,165 370,90 440,105 510,40 590,55"
+        stroke="#b8863b" stroke-width="2.5" fill="none" opacity="0.9"/>
+      <circle cx="590" cy="55" r="5" fill="#ddc38a"/>
+      <line x1="10" y1="230" x2="590" y2="230" stroke="#3a4a5c" stroke-width="1"/>
+    </svg>
+  </section>
+
+  <!-- MISIÓN -->
+  <section class="mision" id="mision">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">Misión</span>
+        <h2>Por qué existe esto</h2>
+      </div>
+      <blockquote>«Cambiar la forma en que la gente ve el dinero — de gasto a inversión — a través de procesos, paciencia y disciplina ante los obstáculos.»</blockquote>
+      <p>No vendemos promesas ni resultados garantizados. Enseñamos a gestionar el riesgo con la misma seriedad con la que se gestiona una inversión: con reglas, con datos propios y con un sistema que se revisa cada semana, no con suerte.</p>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" style="background:#efe9d9;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">Proceso</span>
+        <h2>Cómo se sube la escalera</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">1</span>
+          <h3>Telegram gratis</h3>
+          <p>Conoces el método, ves el proceso real de gestión de riesgo, sin promesas de ganancias garantizadas.</p>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <h3>Calculadoras</h3>
+          <p>Tu entrada de bajo costo: controla tu capital con progresiones medibles, no con corazonadas.</p>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <h3>Telegram premium</h3>
+          <p>Análisis diario de fútbol, NBA y tenis con datos propios, la mejor cuota entre 6 casas y seguimiento de tu capital.</p>
+        </div>
+        <div class="step">
+          <span class="n">4</span>
+          <h3>Curso completo</h3>
+          <p>La transformación completa: método, mentalidad y sistema propio para sostenerlo en el tiempo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- EN VIVO INICIO -->
+
+<style id="envivo-css">
+#en-vivo{background:var(--ink);color:var(--text-on-ink);padding:72px 0}
+#en-vivo h2{color:var(--paper);font-size:clamp(34px,5vw,52px);margin:6px 0 10px}
+#en-vivo .sub{color:var(--gold-soft);max-width:64ch;margin:0 0 28px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.ev-card{background:#16283a;border:1px solid #2b4157;border-radius:14px;padding:20px}
+.ev-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ev-dep{font-weight:700;letter-spacing:.3px}
+.ev-cuota{font-family:'Instrument Serif',serif;font-size:40px;color:var(--gold-soft);line-height:1}
+.ev-meta{color:#a9b4c1;font-size:14px;margin:4px 0 12px}
+.ev-card table{width:100%;border-collapse:collapse;font-size:15px}
+.ev-card th{font-weight:600;color:var(--gold-soft);text-align:right;padding:6px 4px;border-bottom:1px solid #2b4157}
+.ev-card th:first-child,.ev-card td:first-child{text-align:left}
+.ev-card td{text-align:right;padding:5px 4px;border-bottom:1px solid #1f3346;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-card td small{color:#a9b4c1}
+.ev-otro{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.ev-otro input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #2b4157;background:#0d1924;color:var(--paper);width:12em;min-height:44px}
+.ev-otro output{font-weight:700;color:var(--gold-soft)}
+.ev-pie{color:#a9b4c1;font-size:14px;margin-top:22px;max-width:80ch}
+.ev-pie a{color:var(--gold-soft)}
+.ev-cta{margin-top:6px;background:var(--gold);color:var(--ink);border-radius:14px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ev-cta p{margin:0;max-width:60ch}
+.ev-btn{background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;font-size:clamp(18px,2.4vw,22px);padding:18px 30px;border-radius:14px;min-height:56px;display:inline-block;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center}
+.ev-btn:hover,.ev-btn:focus-visible{background:#17803f}
+.ev-cta{font-size:18px}
+.ev-card .ev-btn{display:block;margin-top:16px;font-size:18px;padding:15px 18px}
+.ev-flota{position:fixed;right:18px;bottom:18px;z-index:99;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:16px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);border:2px solid #fff}
+.ev-flota:hover{background:#17803f}
+@media(max-width:600px){.ev-flota{left:12px;right:12px;text-align:center;bottom:12px}.ev-cta{flex-direction:column;align-items:stretch}.ev-btn{width:100%}}
+.ev-res{margin-top:30px}
+.ev-res h3{font-size:30px;color:var(--paper);margin:0 0 14px}
+.ev-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.ev-kpi div{background:#16283a;border:1px solid #2b4157;border-radius:12px;padding:14px}
+.ev-kpi b{display:block;font-size:28px;color:var(--gold-soft);font-family:'Instrument Serif',serif}
+.ev-kpi span{color:#a9b4c1;font-size:14px}
+.ev-res table{width:100%;border-collapse:collapse;font-size:15px}
+.ev-res th{text-align:left;color:var(--gold-soft);padding:6px;border-bottom:1px solid #2b4157}
+.ev-res td{padding:6px;border-bottom:1px solid #1f3346}
+.ev-real{grid-column:span 2;background:var(--forest)!important;border-color:var(--gold)!important}
+.ev-real b{font-size:38px!important}
+@media(max-width:600px){.ev-real{grid-column:auto}}
+.ev-nota{color:#a9b4c1;font-size:13px}
+.ev-vacio{background:#16283a;border:1px dashed #2b4157;border-radius:14px;padding:28px;text-align:center}
+</style>
+  <section id="en-vivo">
+    <div class="wrap">
+      <span class="section-num" style="color:var(--gold-soft)">En vivo</span>
+      <h2>Cuánto apostar para ganar lo que quieres</h2>
+      <p class="sub">Las apuestas que están en juego ahora mismo en las calculadoras MARTECONOMY. Elige cuánto quieres ganar y ve el monto exacto, en pesos y en dólares.</p>
+      <div class="ev-cta"><p><b>¿Quieres ver los partidos donde se están haciendo estas apuestas?</b> El partido, el mercado y el equipo se publican en Telegram Premium ($59.000 al mes · US$15).</p><a class="ev-btn" href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">👀 VER LOS PARTIDOS EN PREMIUM</a></div>
+      <div class="ev-res"><h3>Resultados de los últimos 30 días</h3><div class="ev-kpi"><div><b>99</b><span>ganadas</span></div><div><b>105</b><span>perdidas</span></div><div><b>49%</b><span>acierto</span></div><div><b>+33,5%</b><span>rendimiento sobre lo apostado</span></div></div><div class="ev-kpi"><div class="ev-real"><b>+$46.354.910</b><span>ganancia real MARTECONOMY en 30 días (US$13.178,63) · apostado $138.568.000 · cobrado $184.922.910</span></div><div><b>+$45.711.450</b><span>FÚTBOL · ganancia real en 30 días</span></div><div><b>+$643.460</b><span>NBA · ganancia real en 30 días</span></div></div><p class="ev-nota" style="margin:4px 0 8px">Y si tú hubieras seguido el método, según cuánto quieres ganar por ciclo:</p><div class="ev-kpi"><div><b>+$927.098</b><span>en 30 días si apostabas para ganar $10.000 por ciclo (US$263,57)</span></div><div><b>+$4.635.491</b><span>en 30 días si apostabas para ganar $50.000 por ciclo (US$1.317,86)</span></div><div><b>+$9.270.982</b><span>en 30 días si apostabas para ganar $100.000 por ciclo (US$2.635,73)</span></div></div><div class="scroll"><table><thead><tr><th>Fecha</th><th>Partido</th><th>Cuota</th><th>Resultado</th></tr></thead><tbody><tr><td>04/12</td><td>⚽ AL NASSR RIYADH</td><td>2,32</td><td>✅ Ganada</td></tr><tr><td>04/12</td><td>⚽ GALATASARAY</td><td>4,05</td><td>❌ Perdida</td></tr><tr><td>04/12</td><td>⚽ BOLONIA</td><td>2,82</td><td>❌ Perdida</td></tr><tr><td>04/12</td><td>⚽ AL NASSR RIYADH</td><td>2,32</td><td>✅ Ganada</td></tr><tr><td>04/12</td><td>⚽ TELSLAR</td><td>2,18</td><td>❌ Perdida</td></tr><tr><td>03/12</td><td>⚽ LIVERPOOL</td><td>2,22</td><td>❌ Perdida</td></tr><tr><td>03/12</td><td>⚽ MONTERREY</td><td>2,40</td><td>❌ Perdida</td></tr><tr><td>03/12</td><td>⚽ AL SHABAB</td><td>2,57</td><td>❌ Perdida</td></tr><tr><td>03/12</td><td>⚽ AL-TAAWON</td><td>3,25</td><td>✅ Ganada</td></tr><tr><td>03/12</td><td>🏀 Chicago Bulls</td><td>2,40</td><td>❌ Perdida</td></tr><tr><td>02/12</td><td>⚽ BOURNEMOUTH</td><td>2,15</td><td>❌ Perdida</td></tr><tr><td>02/12</td><td>⚽ RECOLETA</td><td>2,25</td><td>✅ Ganada</td></tr></tbody></table></div><p class="ev-nota">Se muestran ganadas y perdidas, tal como quedaron en las calculadoras. Los montos en dinero suman las 41 progresiones que se jugaron a la vez en 30 días (cada una necesita su propio capital). Resultados pasados no garantizan resultados futuros.</p></div>
+      <h3 style="font-size:30px;color:var(--paper);margin:34px 0 14px">Apuestas en juego ahora</h3>
+      <div class="ev-grid">
+      <div class="ev-card" data-factor="1.636000">
+        <div class="ev-top"><span class="ev-dep">🏀 NBA</span><span class="ev-cuota"><small style="font-size:13px;color:#a9b4c1;font-family:Inter,sans-serif">cuota </small>2,05</span></div>
+        <div class="ev-meta">MASTER DIARIA NBA · intento 2 del ciclo</div>
+        <table><thead><tr><th>Quieres ganar</th><th>Apuesta</th></tr></thead><tbody><tr><td>$1.000</td><td>$1.700<br><small>US$0,48</small></td></tr><tr><td>$2.000</td><td>$3.300<br><small>US$0,94</small></td></tr><tr><td>$5.000</td><td>$8.200<br><small>US$2,33</small></td></tr><tr><td>$10.000</td><td>$16.400<br><small>US$4,66</small></td></tr><tr><td>$15.000</td><td>$24.600<br><small>US$6,99</small></td></tr><tr><td>$20.000</td><td>$32.800<br><small>US$9,32</small></td></tr><tr><td>$25.000</td><td>$40.900<br><small>US$11,63</small></td></tr><tr><td>$30.000</td><td>$49.100<br><small>US$13,96</small></td></tr><tr><td>$50.000</td><td>$81.800<br><small>US$23,26</small></td></tr><tr><td>$75.000</td><td>$122.700<br><small>US$34,88</small></td></tr><tr><td>$100.000</td><td>$164.000<br><small>US$46,62</small></td></tr><tr><td>$150.000</td><td>$246.000<br><small>US$69,94</small></td></tr><tr><td>$200.000</td><td>$328.000<br><small>US$93,25</small></td></tr><tr><td>$250.000</td><td>$409.000<br><small>US$116,28</small></td></tr><tr><td>$300.000</td><td>$491.000<br><small>US$139,59</small></td></tr><tr><td>$500.000</td><td>$818.000<br><small>US$232,56</small></td></tr><tr><td>$1.000.000</td><td>$1.636.000<br><small>US$465,11</small></td></tr></tbody></table>
+        <a class="ev-btn" href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">👀 Ver este partido en Premium</a>
+        <div class="ev-otro"><label>Otro monto (COP): <input type="number" min="1000" step="1000" inputmode="numeric" placeholder="Ej. 40000"></label> <output></output></div>
+      </div>
+      </div>
+      <p class="ev-pie">Dólar: $3.517 (TRM oficial 2026-12-04). Actualizado 04/12/2026 07:10 pm hora Colombia.
+      El monto sale del método MARTECONOMY: recupera lo perdido en el ciclo y busca tu ganancia; si no vienes siguiendo el ciclo desde el intento 1, no aplica igual.
+      El partido y el mercado se publican en <a href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">Telegram Premium</a>.
+      Esto no es una promesa de ganancia ni asesoría financiera. Solo mayores de 18 · Juego responsable.</p>
+    </div>
+  </section>
+<a class="ev-flota" href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">👀 Ver partidos en PREMIUM</a>
+<script>
+(function(){var T=3517.4300;document.querySelectorAll('#en-vivo .ev-card').forEach(function(c){
+ var f=parseFloat(c.dataset.factor),i=c.querySelector('input'),o=c.querySelector('output');
+ function fmt(v){return '$'+Math.round(v).toLocaleString('es-CO')}
+ i.addEventListener('input',function(){var x=parseFloat(i.value);if(!(x>0)){o.textContent='';return}
+  var p=x<100000?100:1000,a=Math.ceil(f*x/p)*p;o.textContent='Apuesta '+fmt(a)+' (US$'+(a/T).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+')';});});})();
+</script>
+<!-- EN VIVO FIN -->
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">Productos</span>
+        <h2>Herramientas, no promesas</h2>
+      </div>
+    </div>
+    <div class="products">
+      <div class="product featured">
+        <span class="tag">Suscripción mensual · Recomendado</span>
+        <h3>Telegram Premium</h3>
+        <p class="big-price">$59.000 <small>COP / mes · US$15</small></p>
+        <p>Análisis diario construido con bases de datos propias que se actualizan todos los días de forma automática.</p>
+        <ul>
+          <li>Análisis de fútbol (30 ligas), NBA y tenis</li>
+          <li>Reporte de la mejor cuota del día entre 6 casas</li>
+          <li>Seguimiento de las progresiones y gestión de capital</li>
+          <li>Comunidad y resolución de dudas</li>
+        </ul>
+        <div class="price-note">Análisis y datos, no resultados garantizados.</div>
+        <a class="btn btn-primary" href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">Quiero el Premium</a>
+      </div>
+      <div class="product">
+        <span class="tag">Pago único · Herramientas</span>
+        <h3>Calculadoras MARTECONOMY</h3>
+        <p>Las mismas hojas de Excel que uso a diario para controlar capital, progresiones y resultados por liga.</p>
+        <ul class="price-table">
+          <li><span class="pname">Básica 1 progresión</span><span class="pprice">$49.000 · US$12</span></li>
+          <li><span class="pname">Master Diaria</span><span class="pprice">$99.000 · US$25</span></li>
+          <li><span class="pname">Master Inversión Moderada</span><span class="pprice">$99.000 · US$25</span></li>
+          <li><span class="pname">Master Favoritos</span><span class="pprice">$99.000 · US$25</span></li>
+          <li><span class="pname">Master Torneos Cortos</span><span class="pprice">$99.000 · US$25</span></li>
+          <li><span class="pname">Paquete de las 5</span><span class="pprice">$249.000 · US$62</span></li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">Comprar calculadoras</a>
+      </div>
+      <div class="product">
+        <span class="tag">Preventa</span>
+        <h3>Curso de gestión de riesgo</h3>
+        <p class="big-price" style="color:var(--gold);">$149.000 <small style="color:var(--ink-soft);">COP · US$37</small></p>
+        <p>El método completo: mentalidad, manejo del capital y progresiones, explicado desde cero.</p>
+        <ul>
+          <li>Módulo 0: bienvenida y autodiagnóstico</li>
+          <li>Módulo 1: proceso, paciencia y disciplina</li>
+          <li>Módulo 2: fundamentos del capital y riesgo de ruina</li>
+          <li>Módulo 3: progresiones de recuperación y los 3 errores críticos</li>
+        </ul>
+        <div class="price-note">Precio especial de preventa. Recibes cada módulo apenas se publique.</div>
+        <a class="btn btn-primary" href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">Reservar mi cupo</a>
+      </div>
+    </div>
+    <p class="pay-strip"><strong>Medios de pago:</strong> Nequi, Bancolombia, Mercado Pago (tarjeta y PSE) y PayPal para fuera de Colombia. Escríbenos por Telegram y te enviamos el enlace de pago.</p>
+  </section>
+
+  <!-- CARÁCTER -->
+  <section class="character">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">Carácter</span>
+        <h2>Con quién vas a construir esto</h2>
+      </div>
+      <div class="character-grid">
+        <p>No prometemos que vas a "ganar siempre". Prometemos un proceso: uno que respeta que el dinero cuesta conseguirlo, y que trata cada apuesta como una decisión de riesgo, no como un juego de azar. Si estás pasando por un mal momento económico, este espacio está pensado para acompañarte con honestidad, no para presionarte a gastar más de lo que puedes.</p>
+        <ul class="traits">
+          <li><span>Mentalidad</span><span class="k">Fuerte</span></li>
+          <li><span>Método</span><span class="k">Organizado</span></li>
+          <li><span>Metas</span><span class="k">Ambicioso, honesto</span></li>
+          <li><span>Trato</span><span class="k">Empático</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section id="redes" style="background:#efe9d9;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">Redes</span>
+        <h2>Síguenos donde prefieras</h2>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-item" href="https://www.tiktok.com/@marteconomy" target="_blank" rel="noopener">
+        <span class="plat">TikTok</span><span class="handle">@marteconomy</span>
+      </a>
+      <a class="social-item" href="https://www.youtube.com/@marteconomy" target="_blank" rel="noopener">
+        <span class="plat">YouTube</span><span class="handle">@marteconomy</span>
+      </a>
+      <a class="social-item" href="https://www.instagram.com/marteconomy" target="_blank" rel="noopener">
+        <span class="plat">Instagram</span><span class="handle">@marteconomy</span>
+      </a>
+      <a class="social-item" href="https://www.facebook.com/marteconomy" target="_blank" rel="noopener">
+        <span class="plat">Facebook</span><span class="handle">marteconomy</span>
+      </a>
+      <a class="social-item" href="https://x.com/marteconomy" target="_blank" rel="noopener">
+        <span class="plat">X</span><span class="handle">@marteconomy</span>
+      </a>
+      <a class="social-item" href="https://kick.com/marteconomy" target="_blank" rel="noopener">
+        <span class="plat">Kick</span><span class="handle">marteconomy</span>
+      </a>
+      <a class="social-item" href="https://t.me/oddifyfutbol" target="_blank" rel="noopener">
+        <span class="plat">Telegram gratis</span><span class="handle">t.me/oddifyfutbol</span>
+      </a>
+      <a class="social-item" href="https://t.me/+adDkjRa_W5hlNmUx" target="_blank" rel="noopener">
+        <span class="plat">Telegram premium</span><span class="handle">t.me/+adDkjRa_W5hlNmUx</span>
+      </a>
+      <a class="social-item" href="https://discord.gg/MFbZu4q23" target="_blank" rel="noopener">
+        <span class="plat">Discord</span><span class="handle">discord.gg/MFbZu4q23</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>MARTECONOMY</span>
+      <span>Educación financiera y gestión de riesgo</span>
+    </div>
+    <div class="disclaimer">
+      Este espacio ofrece educación financiera y gestión de riesgo aplicada al mundo de las apuestas. No se garantizan ganancias, y los resultados pasados no garantizan resultados futuros. Cada persona es responsable de sus propias decisiones de capital. Solo para mayores de 18 años. Si sientes que el juego te está afectando, detente y busca ayuda.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
